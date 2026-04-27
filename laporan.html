@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Point Laporan - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .report-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .report-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        /* Kartu Status Laporan */
+        .status-card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(184, 124, 143, 0.05);
+        }
+
+        .status-title {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Tiket Bantuan (SOS) */
+        .sos-ticket {
+            background: linear-gradient(135deg, #F9F3F5 0%, #FFFFFF 100%);
+            border: 2px dashed var(--primary-light);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .sos-ticket::before, .sos-ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-color);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .sos-ticket::before { left: -12px; border-right: 2px dashed var(--primary-light); }
+        .sos-ticket::after { right: -12px; border-left: 2px dashed var(--primary-light); }
+
+        .ticket-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-help {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary-light);
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(184, 124, 143, 0.1);
+        }
+
+        .btn-help:hover, .btn-help:active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 20px;">
+                
+                <div class="report-header">
+                    <h2>Realita Laporan 📚</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Zona aman buat naruh keluh kesah soal revisian dan format Word yang suka geser sendiri.</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-title">
+                        <span>Logbook Harian</span>
+                        <span>📝</span>
+                    </div>
+                    <div class="status-desc">
+                        Nggak usah pusing mikirin kata-kata yang puitis. Tulis aja poin intinya secara pragmatis. Yang penting absen kegiatanmu kecatat aman.
+                    </div>
+                </div>
+
+                <div class="status-card" style="border-left-color: #9C6778;">
+                    <div class="status-title">
+                        <span>Laporan </span>
+                        <span>📑</span>
+                    </div>
+                    <div class="status-desc">
+                        Fokus aja ke analisa datanya yaa. Kalau pusing mikirin margin, spasi, atau layout tabel, mending oper aja file-nya ke aku.
+                    </div>
+                </div>
+
+                <div class="sos-ticket">
+                    <div class="ticket-title">🚨 Tiket Bantuan Darurat</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px; line-height: 1.4;">
+                        Kalau udah stuck, capek ngetik, atau Word-nya error terus, jangan dipaksa! Pakai tiket di bawah ini, biar support system kamu yang turun tangan.
+                    </p>
+
+                    <a href="https://wa.me/6282110977921?text=Aliii,%20tolongin!%20Format%20Word%20laporan%20KKN-ku%20berantakan%20banget%20nih%20%F0%9F%98%AD" class="btn-help" target="_blank">
+                        🛠️ "Ali, rapiin format Word dong!"
+                    </a>
+                    
+                    <a href="https://wa.me/6282110977921?text=Aliii,%20jariku%20udah%20keriting.%20Bantu%20ketikin%20dikit%20boleh%20nggak?%20%F0%9F%92%BB" class="btn-help" target="_blank">
+                        ⌨️ "gantengg, bantu ngetik dong!" hahahahaha
+                    </a>
+
+                    <a href="https://wa.me/6282110977921?text=Aliii,%20laporanku%20mentok.%20Lagi%20pengen%20nangis%20aja%20boleh%20nggak?%20%E2%98%B9%EF%B8%8F" class="btn-help" target="_blank" style="margin-bottom: 0;">
+                        🫂 "Cuma mau ngeluh aja, capek..."
+                    </a>
+                </div>
+
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+</html>

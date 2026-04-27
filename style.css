@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+    /* Palet Dusty Rose / Mauve */
+    --bg-color: #FCF8F9;        
+    --primary: #B87C8F;         
+    --primary-light: #E8D5DC;   
+    --text-main: #4A3A3F;       
+    --text-muted: #8F7A82;      
+    --card-bg: rgba(255, 255, 255, 0.65); /* Dibuat agak transparan untuk efek kaca */
+    --border-color: rgba(255, 255, 255, 0.8); 
+    --glow-shadow: 0 8px 32px rgba(184, 124, 143, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* Background dengan gradasi super halus layaknya sutra */
+    background: linear-gradient(135deg, #F0E8EA 0%, #F9F3F5 100%);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    background: radial-gradient(circle at top left, #FFFFFF 0%, var(--bg-color) 100%);
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    box-shadow: 0 0 50px rgba(74, 58, 63, 0.1);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animasi Masuk yang Elegan */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    padding: 50px 24px 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* Font Glamor untuk Judul */
+.title, .page-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(45deg, #4A3A3F, #9C6778);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+.content-area {
+    padding: 24px;
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Efek Glassmorphism (Kaca) pada Kartu Menu */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.menu-card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(12px); /* Efek Kaca Buram */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 22px 16px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--glow-shadow);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.menu-card:active, .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(184, 124, 143, 0.25);
+    background-color: #FFFFFF;
+}
+
+.menu-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 6px rgba(184, 124, 143, 0.3));
+}
+
+.menu-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Style Halaman Konten (Kaca Elegan) */
+.page-content {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 35px 24px;
+    border-radius: 20px;
+    box-shadow: var(--glow-shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.page-title {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(184, 124, 143, 0.2);
+    padding-bottom: 12px;
+}
+
+/* Tombol Glamor */
+.back-btn, .btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #B87C8F 0%, #9C6778 100%);
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(184, 124, 143, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover, .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(184, 124, 143, 0.4);
+}
+
+/* Styling Khusus Form Login */
+.login-input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(184, 124, 143, 0.3);
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.login-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(184, 124, 143, 0.15);
+}
+
+.error-msg {
+    color: #d9534f;
+    font-size: 0.85rem;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    display: none;
+}
+/* --- TAMBAHAN UNTUK ELEMEN KEJUTAN --- */
+
+/* Efek Tombol Rahasia di Galeri */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Ratio 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(184, 124, 143, 0.2);
+    margin-top: 15px;
+}
+.video-container iframe, .video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+/* Animasi Tarik Napas untuk Halaman Istirahat */
+.breathe-circle {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--primary-light) 0%, var(--primary) 100%);
+    border-radius: 50%;
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 0 30px rgba(184, 124, 143, 0.4);
+    animation: breathe 8s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0% { transform: scale(0.8); box-shadow: 0 0 20px rgba(184, 124, 143, 0.2); }
+    50% { transform: scale(1.3); box-shadow: 0 0 50px rgba(184, 124, 143, 0.6); }
+    100% { transform: scale(0.8); box-shadow: 0 0 20px rgba(184, 124, 143, 0.2); }
+}
+/* --- UI MUSIC PLAYER --- */
+.music-player-container {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.album-art-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 25px;
+}
+
+.album-art {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* Ganti background ini dengan link foto dia atau foto kalian */
+    background: url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=500&auto=format&fit=crop') center/cover;
+    box-shadow: 0 12px 30px rgba(184, 124, 143, 0.4);
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    animation: spin 12s linear infinite;
+    animation-play-state: paused; /* Berhenti saat awal diload */
+}
+
+/* Class ini akan ditambahkan via JS saat lagu diputar */
+.album-art.playing {
+    animation-play-state: running; 
+}
+
+/* Titik tengah piringan hitam */
+.album-art::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 25px;
+    height: 25px;
+    background-color: var(--bg-color);
+    border-radius: 50%;
+    border: 2px solid rgba(184, 124, 143, 0.3);
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.song-info .song-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.song-info .song-artist {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.play-pause-btn {
+    background: linear-gradient(135deg, #B87C8F 0%, #9C6778 100%);
+    border: none;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(184, 124, 143, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-pause-btn:active {
+    transform: scale(0.92);
+}
+
+.music-quote {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}

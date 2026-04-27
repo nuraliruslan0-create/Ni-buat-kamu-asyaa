@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Access - Ruang Singgah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" style="display: flex; flex-direction: column; justify-content: center;">
+        <header>
+            <h1 class="title">Ruang Eksklusif</h1>
+            <p class="subtitle">Akses khusus untuk Ibu bidann.</p>
+        </header>
+
+        <div class="content-area">
+            <div class="page-content" style="text-align: center;">
+                <p style="margin-bottom: 20px; font-weight: 500;">Masukkan kata sandi untuk masuk:</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">cluenya nanti, kamu coba tebak tebak dulu, kalau gabisa baru tanya akuu</p>
+                
+                <input type="password" id="passcode" class="login-input" placeholder="Ketik di sini..." onkeypress="handleEnter(event)">
+                <p id="error-msg" class="error-msg">Kata sandinya salah, coba ingat-ingat lagi! 💕</p>
+                
+                <button onclick="checkPassword()" class="btn-submit">Buka Akses</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- UBAH PASSWORD DI SINI ---
+        const correctPassword = "asya"; // Ganti dengan password yang kamu mau
+
+        function checkPassword() {
+            const input = document.getElementById('passcode').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (input === correctPassword) {
+                // Simpan status login di session (hilang kalau browser ditutup total)
+                sessionStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('passcode').value = ''; // Kosongkan input
+            }
+        }
+
+        // Biar bisa tekan "Enter" di keyboard
+        function handleEnter(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        }
+    </script>
+</body>
+</html>

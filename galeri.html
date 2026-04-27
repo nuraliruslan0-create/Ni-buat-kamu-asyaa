@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judul Halaman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Dengar - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 40px;">
+                
+                <div class="music-player-container">
+                    <div class="album-art-wrapper">
+                        <div class="album-art" id="vinyl-record"></div>
+                    </div>
+
+                    <div class="song-info">
+                        <div class="song-title">Everything You Are</div>
+                        <div class="song-artist">HINDIA</div>
+                    </div>
+
+                    <audio id="myAudio" src="lagu.mp3"></audio>
+
+                    <button class="play-pause-btn" id="playBtn" onclick="togglePlay()">
+                        <svg id="icon-play" viewBox="0 0 24 24" width="30" height="30" fill="white" style="margin-left: 4px;">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="icon-pause" viewBox="0 0 24 24" width="30" height="30" fill="white" style="display: none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <p class="music-quote">"Warga butuh kamu, tapi kamu juga butuh rehat. Jadi nyanyi dulu sambil rehat sebentarrrr."</p>
+                </div>
+                
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById("myAudio");
+        const vinyl = document.getElementById("vinyl-record");
+        const iconPlay = document.getElementById("icon-play");
+        const iconPause = document.getElementById("icon-pause");
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                vinyl.classList.remove("playing");
+                iconPlay.style.display = "block";
+                iconPause.style.display = "none";
+            } else {
+                audio.play();
+                vinyl.classList.add("playing");
+                iconPlay.style.display = "none";
+                iconPause.style.display = "block";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Kalau lagunya habis, kembalikan tombol ke Play
+        audio.onended = function() {
+            isPlaying = false;
+            vinyl.classList.remove("playing");
+            iconPlay.style.display = "block";
+            iconPause.style.display = "none";
+        };
+    </script>
+</body>
+</html>

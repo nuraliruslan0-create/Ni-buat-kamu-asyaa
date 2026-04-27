@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judul Halaman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 20px 24px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+</html>
+<div class="page-content">
+    <h2 class="page-title">Pesan Hari Ini</h2>
+    
+    <div id="typewriter-text" style="min-height: 250px;"></div>
+    
+    <script>
+        const text = "Duniaku biasanya cuma seputar baris kode, logika, dan layar monitor yang dingin. Tapi ngeliat kamu, harus nahan kesabaran , dan berjuang buat nyawa ibu & bayinya... bikin aku sadar satu hal.\n\nKamu jauh lebih hebat dari sistem paling rumit yang pernah aku bikin.\n\nJangan pernah merasa usahamu sia-sia ya. Di setiap rewelnya pasien atau tebalnya laporan KKN yang harus kamu tulis, ada aku di sini yang selalu bangga sama kamu. Semangat terus calon ibu bidannnn.";
+        
+        let i = 0;
+        const speed = 40; // Kecepatan ngetik
+
+        function typeWriter() {
+            if (i < text.length) {
+                let char = text.charAt(i);
+                if (char === '\n') {
+                    document.getElementById("typewriter-text").innerHTML += "<br>";
+                } else {
+                    document.getElementById("typewriter-text").innerHTML += char;
+                }
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+        
+        // Mulai ngetik setelah halaman beres diload
+        window.onload = function() {
+            setTimeout(typeWriter, 500);
+        };
+    </script>
+</div>

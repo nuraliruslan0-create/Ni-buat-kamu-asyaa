@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perspektif - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .gacha-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(184, 124, 143, 0.15);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 25px;
+            width: 100%;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Tanda kutip raksasa sebagai background */
+        .quote-card::before {
+            content: '❝';
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(184, 124, 143, 0.15);
+            font-family: 'Playfair Display', serif;
+            z-index: 0;
+        }
+
+        .quote-text {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-weight: 500;
+            z-index: 1;
+        }
+
+        .btn-gacha {
+            background: linear-gradient(135deg, #B87C8F 0%, #9C6778 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(184, 124, 143, 0.3);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-gacha:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px rgba(184, 124, 143, 0.2);
+        }
+
+        /* Animasi saat ganti quote */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 20px;">
+                <h2 class="page-title">Pojok Perspektif 💭</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; text-align: center;">
+                    Lagi overthinking? Capek abis keliling? Pencet tombol di bawah buat narik satu kartu Baru.
+                </p>
+
+                <div class="gacha-container">
+                    <div class="quote-card" id="quote-box">
+                        <div class="quote-text" id="quote-text">
+                            "Tugas utama kamu emang ngukur panggul dan ngecek pasien. Tapi tugas utama aku memastikan senyum kamu tetep lebar walau laporan KKN numpuk. 💖"
+                        </div>
+                    </div>
+
+                    <button class="btn-gacha" onclick="generateQuote()">
+                        🎲 Acak Pesan Lain
+                    </button>
+                </div>
+
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        // Kumpulan Quotes (Romantis tapi Lucu & Masuk Akal)
+        const quotes = [
+            "Tensi pasien boleh 120/80, tapi tensi kamu jangan sampai ikutan naik gara-gara revisian atau ibu-ibu posyandu yang ngeyel. Tarik napas, lalu teriak kenapa nyakkkkk. ☕",
+            "Jadi nakes itu berat. Kamu harus dengerin keluhan pasien padahal kamu sendiri lagi pengen ngeluh. Gapapa, kumpulin aja keluhannya, nanti pas pulang KKN tumpahin semua ke aku. 🗑️🫂",
+            "Tugasku nyari *bug* di sistem, tugasmu nyari Detak Jantung Janin (DJJ). Sama-sama butuh kesabaran ekstra. Bedanya, kerjaanmu nyangkut nyawa, jadi wajar kalau kamu lebih capek. *Proud of you!* 👶",
+            "Kata orang bidadari itu turun dari langit nyari selendang buat balik, tapi kok ini beda yaa malah ikut kkn sama warga bumiii.",
+            "Jangan terlalu keras sama diri sendiri. Kalau infus aja butuh waktu buat netes satu-satu, progres KKN kamu juga gitu. Nikmatin aja prosesnya, pelan-pelan asal kelar. 💧"
+        ];
+
+        let lastIndex = 0;
+
+        function generateQuote() {
+            const quoteBox = document.getElementById('quote-box');
+            const quoteText = document.getElementById('quote-text');
+            
+            // Bikin efek fade out
+            quoteBox.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // Pilih quote random yang tidak sama dengan sebelumnya
+                let randomIndex = lastIndex;
+                while (randomIndex === lastIndex) {
+                    randomIndex = Math.floor(Math.random() * quotes.length);
+                }
+                lastIndex = randomIndex;
+                
+                // Ubah teks
+                quoteText.innerHTML = quotes[randomIndex];
+                
+                // Bikin efek fade in
+                quoteBox.classList.remove('fade-out');
+            }, 400); // Waktu yang sama dengan durasi transisi di CSS
+        }
+    </script>
+</body>
+</html>

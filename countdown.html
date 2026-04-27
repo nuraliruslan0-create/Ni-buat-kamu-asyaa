@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sisa Waktu KKN</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .countdown-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        .time-box {
+            background-color: var(--primary-light);
+            flex: 1;
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .time-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 5px;
+        }
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        .message-done {
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 20px 0;
+            padding: 15px;
+            background-color: var(--primary-light);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 20px 24px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content">
+                <h2 class="page-title">Sisa Waktu</h2>
+                <p>Setiap detik yang berjalan artinya tugasmu di tempat KKN makin dekat ke garis akhir. Bertahan sebentar lagi, ya. Kamu pasti bisa menyelesaikan semuanya dengan baik.</p>
+                
+                <div class="countdown-wrapper" id="countdown-container">
+                    <div class="time-box">
+                        <span class="time-number" id="days">00</span>
+                        <span class="time-label">Hari</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="hours">00</span>
+                        <span class="time-label">Jam</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="minutes">00</span>
+                        <span class="time-label">Menit</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="seconds">00</span>
+                        <span class="time-label">Detik</span>
+                    </div>
+                </div>
+
+                <div class="message-done" id="message-done">
+                    🎉 KKN Selesai! Bisa pulang sama istirahat deh kamuuu.
+                </div>
+                
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        // SILAKAN UBAH TANGGAL KEPULANGAN KKN DI SINI
+        // Format: "Tahun-Bulan-TanggalTJam:Menit:Detik"
+        const targetDate = new Date("2026-05-19T08:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Perhitungan waktu
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Menambahkan angka 0 di depan jika di bawah 10 (contoh: 09, 08)
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // Jika hitungan mundur selesai
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("countdown-container").style.display = "none";
+                document.getElementById("message-done").style.display = "block";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

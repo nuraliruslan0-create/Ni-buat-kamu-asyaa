@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Check - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        /* Styling Khusus untuk Checklist Harian */
+        .checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .check-item:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            background: transparent;
+        }
+
+        .check-item.done .custom-checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .custom-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .check-item.done .custom-checkbox::after {
+            opacity: 1;
+        }
+
+        .check-text {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            transition: all 0.3s;
+        }
+
+        .check-item.done .check-text {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 25px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 20px;">
+                <h2 class="page-title">Daily Quest KKN 💅✨</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                    kalau dapet proker desa sama laporan emang kadang bikin pengen nge-reog. Tapi pelan-pelan aja ya sengg, sat-set kelarin satu-satu.!
+                </p>
+                
+                <div class="checklist-container">
+                    
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox"></div>
+                        <div class="check-text">
+                            <strong>Tour kee Desa (Cek Warga) 🚶‍♀️</strong><br>
+                            Udah keliling door-to-door cek bumil sama lansia? Datanya diamankan ya manis, biar nanti gampang pas rekap buat masukin laporannya.
+                        </div>
+                    </div>
+
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox"></div>
+                        <div class="check-text">
+                            <strong>Update Logbook (No Nunda) 📖</strong><br>
+                            Selesai posyandu atau penyuluhan, mending langsung spill kegiatannya di logbook. Jangan ditumpuk sampai weekend, nanti keteteran trus kamu badmood lagiii.
+                        </div>
+                    </div>
+
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox"></div>
+                        <div class="check-text">
+                            <strong>Nyicil ASKEB (Biar Nggak badmood jilid 2) 💻</strong><br>
+                            Luangin 30 menit aja malam ini buat ngetik Laporan . Daripada SKS (Sistem Kebut Semalam) pas mau ditarik dari desa, mending dicicil dari sekarang yaa.
+                        </div>
+                    </div>
+
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox"></div>
+                        <div class="check-text">
+                            <strong>Sinkronisasi Posko 🤝</strong><br>
+                            Pastiin data dari desa udah sinkron sama temen sekelompok. Kalau ada miskom, obrolin baik-baik ya. Jangan sampai ada drama-drama musuhan di posko.
+                        </div>
+                    </div>
+
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox"></div>
+                        <div class="check-text">
+                            <strong>Log Out & Healing Jalur Merem 🛌</strong><br>
+                            Kalau mata udah sepet ngeliatin Word/Excel, fix itu tanda butuh rebahan. Tutup laptopnya! Kamu udah kerja keras banget hari ini, super proud of you.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="progress-text" id="all-done-msg">
+                    ✨ Selesai! Semua quest hari ini beres. Sekarang waktunya kamu off-duty dan istirahat total ya. Luv! 💕
+                </div>
+
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            element.classList.toggle('done');
+            checkProgress();
+        }
+
+        function checkProgress() {
+            const allItems = document.querySelectorAll('.check-item');
+            const doneItems = document.querySelectorAll('.check-item.done');
+            const msgBox = document.getElementById('all-done-msg');
+
+            if (allItems.length === doneItems.length) {
+                msgBox.style.opacity = '1';
+            } else {
+                msgBox.style.opacity = '0';
+            }
+        }
+    </script>
+</body>
+</html>

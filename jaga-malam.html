@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Call - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .sleepcall-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .sleep-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .chat-bubble {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 20px 20px 20px 5px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(184, 124, 143, 0.1);
+        }
+
+        .chat-bubble p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .chat-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tombol Call yang Menyala / Berdetak */
+        .btn-call {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #B87C8F 0%, #9C6778 100%);
+            color: white;
+            text-decoration: none;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(184, 124, 143, 0.7);
+            animation: pulse-call 2s infinite;
+            transition: transform 0.2s;
+        }
+
+        .btn-call:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse-call {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(184, 124, 143, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(184, 124, 143, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(184, 124, 143, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 20px;">
+                <h2 class="page-title">Shift Sleep Call 🌙</h2>
+                
+                <div class="sleepcall-container">
+                    <div class="sleep-icon">🛌💤</div>
+                    
+                    <div class="chat-bubble">
+                        <p>Udah kelar kan kegiatan KKN hari ini? Udah cuci muka dan sikat gigi?</p>
+                        <p>Kalau udah rebahan di posko, mending kita buka shift <em>sleep call</em> sekarang. Nggak usah maksain ngobrol atau mikirin topik kalau emang energi kamu udah sisa 1%.</p>
+                        <p>Cukup taruh HP-nya di sebelah bantal. Kamu bisa merem, nanti aku temenin dari sini sambil ngerjain <em>project</em> atau <em>push rank</em> dikit biar melek.</p>
+                        <p>Biar aku yang jaga shift malam ini nemenin kamu tidur. <em>Deal?</em> 🤝</p>
+                    </div>
+
+                    <a href="https://wa.me/6282110977921?text=Aliii,%20aku%20udah%20rebahan%20nih.%20Ayo%20sleep%20call%20sekarang!%20%F0%9F%9B%8F%E2%9C%A8" class="btn-call" target="_blank">
+                        📞 Gas, Call Sekarang!
+                    </a>
+
+                </div>
+
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+</html>

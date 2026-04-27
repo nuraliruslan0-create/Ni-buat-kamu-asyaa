@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judul Halaman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 20px 24px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+<div class="page-content" style="text-align: center;">
+    <h2 class="page-title">Fase Jeda</h2>
+    <p>Simpan dulu alat tensi dan termometermu sebentar. Laporan logbook juga bisa nunggu 2 menit lagi.</p>
+    
+    <p style="margin-top: 15px; font-weight: 500; color: var(--text-muted);">Ikuti lingkaran ini ya...</p>
+    
+    <div class="breathe-circle" id="breathe-text">Tarik...</div>
+
+    <script>
+        const textElem = document.getElementById('breathe-text');
+        setInterval(() => {
+            if(textElem.innerText === "Tarik...") {
+                textElem.innerText = "Tahan...";
+                setTimeout(() => { textElem.innerText = "Hembuskan"; }, 2000);
+            } else {
+                textElem.innerText = "Tarik...";
+            }
+        }, 4000);
+    </script>
+
+    <p style="margin-top: 20px;">Kamu sudah melakukan yang terbaik hari ini. Minum air putih hangat, pejamkan mata sebentar. *Everything will be fine.*</p>
+</div>

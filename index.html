@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Singgah KKN</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    // Mengecek apakah dia sudah login atau belum
+    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        // Jika belum, lempar kembali ke halaman login
+        window.location.href = 'login.html';
+    }
+</script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="title">Ruang Singgah</h1>
+            <p class="subtitle">Tempat rehat sebentar buat kamu yang lagi sibuk jaga shift dan ngerjain ASKEB.</p>
+        </header>
+
+        <div class="content-area">
+            <div class="menu-grid">
+                <a href="pesan.html" class="menu-card">
+                    <span class="menu-icon">📝</span>
+                    <span class="menu-text">Pesan Hari Ini</span>
+                </a>
+                <a href="pengingat.html" class="menu-card">
+                    <span class="menu-icon">📌</span>
+                    <span class="menu-text">Pengingat</span>
+                </a>
+                <a href="jaga-malam.html" class="menu-card">
+                    <span class="menu-icon">🌙</span>
+                    <span class="menu-text">Shift Malam</span>
+                </a>
+                <a href="istirahat.html" class="menu-card">
+                    <span class="menu-icon">☕</span>
+                    <span class="menu-text">Waktu Rehat</span>
+                </a>
+                <a href="asupan.html" class="menu-card">
+                    <span class="menu-icon">🍱</span>
+                    <span class="menu-text">Asupan Gizi</span>
+                </a>
+                <a href="laporan.html" class="menu-card">
+                    <span class="menu-icon">💻</span>
+                    <span class="menu-text">Progres Laporan</span>
+                </a>
+                <a href="galeri.html" class="menu-card">
+                    <span class="menu-icon">🎤</span>
+                    <span class="menu-text">nyanyi dulu dongg</span>
+                </a>
+                <a href="quotes.html" class="menu-card">
+                    <span class="menu-icon">💡</span>
+                    <span class="menu-text">Perspektif</span>
+                </a>
+                <a href="countdown.html" class="menu-card">
+                    <span class="menu-icon">⏳</span>
+                    <span class="menu-text">Sisa Waktu</span>
+                </a>
+                <a href="rencana.html" class="menu-card">
+                    <span class="menu-icon">🗓️</span>
+                    <span class="menu-text">Terakhir nii</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresiasi - VIP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .appreciation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Bingkai Foto Mewah ala Rose Gold */
+        .photo-frame {
+            background: #FFFFFF;
+            padding: 12px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(184, 124, 143, 0.2);
+            border: 2px solid rgba(184, 124, 143, 0.1);
+            margin-bottom: 25px;
+            max-width: 280px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        /* Foto Utama - Ganti src dengan file foto dia */
+        .beautiful-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 3/4; /* Biar ukurannya konsisten ala portrait */
+        }
+
+        /* Teks Pujian Gen Z & Romantis */
+        .praise-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.7;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .final-heart {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse-heart 1.5s infinite;
+        }
+
+        @keyframes pulse-heart {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header style="padding: 30px 24px 10px; text-align: left;">
+            </header>
+
+        <div class="content-area">
+            <div class="page-content" style="padding-top: 20px;">
+                <h2 class="page-title">Superwoman 🤍</h2>
+                
+                <div class="appreciation-container">
+                    
+                    <div class="photo-frame">
+                        <img src="p.png" alt="Maapp aku nyolong foto yaa cantikkk wkwkwk" class="beautiful-photo">
+                    </div>
+
+                    <div class="praise-text">
+                        <p>Kadang aku suka amazed sendiri kalau mikirin seberapa kuatnya perempuan di foto ini. Turun ke desa, nahan badmood, sampai pusing mikirin Laporan, tapi tetep bisa jalanin semuanya dengan keren.</p>
+                        <p style="margin-top: 10px; font-weight: 600;">Kamu itu definisi cantik yang sesungguhnya. biarpun lagi cape-capenya ngerawat orang.</p>
+                        <p style="margin-top: 10px;">Justru di momen-momen kamu lagi sibuk ngabdi gini, damage cantiknya makin nambah. Fokus selesain tugas muliamu di sana ya, Calon Ibu bidannn. *You are totally amazing!* 💕</p>
+                        <p style="margin-bottom: 10px;">Maappp nyolong foto kamuuu</p>
+                    </div>
+
+                    <div class="final-heart">💖</div>
+
+                </div>
+
+            </div>
+            
+            <a href="index.html" class="back-btn">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+</html>
